@@ -1,0 +1,38 @@
+<% title = "#" + issue.number + " " + issue.title %>
+<%- include("partials/head") %>
+
+<h1>
+  <a href="/<%= repo.owner_name %>/<%= repo.name %>"><%= repo.name %></a> —
+  #<%= issue.number %> <%= issue.title %>
+  <span class="badge <%= issue.state %>"><%= issue.state %></span>
+</h1>
+<p class="muted">opened by <%= issue.author_name %> on <%= new Date(issue.created_at).toLocaleString() %></p>
+
+<% if (issue.body) { %><div class="panel"><%= issue.body %></div><% } %>
+
+<ul class="comment-list">
+  <% comments.forEach(c => { %>
+    <li class="panel">
+      <p class="muted"><%= c.author_name %> — <%= new Date(c.created_at).toLocaleString() %></p>
+      <p><%= c.body %></p>
+    </li>
+  <% }) %>
+</ul>
+
+<% if (user) { %>
+  <form method="post" action="/<%= repo.owner_name %>/<%= repo.name %>/issues/<%= issue.number %>/comments" class="form">
+    <label>Comment
+      <textarea name="body" rows="4" required></textarea>
+    </label>
+    <button type="submit">Comment</button>
+  </form>
+
+  <% if (user.id === repo.owner_id || user.id === issue.author_id) { %>
+    <form method="post" action="/<%= repo.owner_name %>/<%= repo.name %>/issues/<%= issue.number %>/state" class="inline">
+      <input type="hidden" name="state" value="<%= issue.state === 'open' ? 'closed' : 'open' %>">
+      <button type="submit"><%= issue.state === 'open' ? 'Close issue' : 'Reopen issue' %></button>
+    </form>
+  <% } %>
+<% } %>
+
+<%- include("partials/foot") %>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== "undefined" ? title + " · GitForge" : "GitForge" %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">GitForge</a>
+  <nav>
+    <% if (typeof user !== "undefined" && user) { %>
+      <a href="/new">New repo</a>
+      <span class="who"><%= user.username %></span>
+      <form action="/logout" method="post" class="inline">
+        <button type="submit" class="link-btn">Log out</button>
+      </form>
+    <% } else { %>
+      <a href="/login">Log in</a>
+      <a href="/register">Register</a>
+    <% } %>
+  </nav>
+</header>
+<main class="container">

@@ -1,0 +1,20 @@
+<% title = "Repositories" %>
+<%- include("partials/head") %>
+
+<h1>Repositories</h1>
+
+<% if (repos.length === 0) { %>
+  <p class="muted">No repositories yet. <% if (user) { %><a href="/new">Create one</a>.<% } %></p>
+<% } else { %>
+  <ul class="repo-list">
+    <% repos.forEach(r => { %>
+      <li>
+        <a href="/<%= r.owner_name %>/<%= r.name %>"><%= r.owner_name %>/<%= r.name %></a>
+        <% if (r.is_private) { %><span class="badge">private</span><% } %>
+        <% if (r.description) { %><p class="muted"><%= r.description %></p><% } %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<%- include("partials/foot") %>

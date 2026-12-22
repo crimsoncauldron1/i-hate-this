@@ -1,0 +1,15 @@
+services:
+  gitforge:
+    build: .
+    image: gitforge:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+    volumes:
+      - gitforge_data:/app/data
+
+volumes:
+  gitforge_data:

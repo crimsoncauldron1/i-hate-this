@@ -1,0 +1,72 @@
+<% title = repo.owner_name + "/" + repo.name %>
+<%- include("partials/head") %>
+
+<h1>
+  <a href="/<%= repo.owner_name %>"><%= repo.owner_name %></a> /
+  <a href="/<%= repo.owner_name %>/<%= repo.name %>"><%= repo.name %></a>
+  <% if (repo.is_private) { %><span class="badge">private</span><% } %>
+</h1>
+<% if (repo.description) { %><p class="muted"><%= repo.description %></p><% } %>
+
+<% if (!hasCommits) { %>
+  <div class="panel">
+    <p>This repository is empty. Push an existing repo here:</p>
+    <pre class="code"><code>cd existing-repo
+git remote add origin <%= cloneUrl %>
+git push -u origin main</code></pre>
+  </div>
+<% } else { %>
+  <div class="repo-toolbar">
+    <form method="get" action="/<%= repo.owner_name %>/<%= repo.name %>/tree/<%= branch %>" class="inline">
+      <select name="__branch" onchange="location.href = this.value">
+        <% branches.forEach(b => { %>
+          <option value="/<%= repo.owner_name %>/<%= repo.name %>/tree/<%= b %>" <%= b === branch ? "selected" : "" %>><%= b %></option>
+        <% }) %>
+      </select>
+    </form>
+    <a href="/<%= repo.owner_name %>/<%= repo.name %>/commits/<%= branch %>">Commits</a>
+    <a href="/<%= repo.owner_name %>/<%= repo.name %>/issues">Issues</a>
+    <details class="clone">
+      <summary>Clone</summary>
+      <pre class="code"><code>git clone <%= cloneUrl %></code></pre>
+    </details>
+  </div>
+
+  <% if (lastCommit) { %>
+    <div class="last-commit">
+      <a href="/<%= repo.owner_name %>/<%= repo.name %>/commit/<%= lastCommit.hash %>"><%= lastCommit.subject %></a>
+      <span class="muted"> — <%= lastCommit.author %>, <%= new Date(lastCommit.date).toLocaleString() %></span>
+    </div>
+  <% } %>
+
+  <% if (path) { %>
+    <p class="breadcrumb">
+      <a href="/<%= repo.owner_name %>/<%= repo.name %>/tree/<%= branch %>"><%= repo.name %></a>
+      <% const parts = path.split("/"); let acc = ""; parts.forEach((p, i) => { acc += (i ? "/" : "") + p; %>
+        / <a href="/<%= repo.owner_name %>/<%= repo.name %>/tree/<%= branch %>/<%= acc %>"><%= p %></a>
+      <% }) %>
+    </p>
+  <% } %>
+
+  <table class="file-table">
+    <% entries.forEach(e => { %>
+      <tr>
+        <td class="icon"><%= e.type === "tree" ? "📁" : "📄" %></td>
+        <td>
+          <% const entryPath = path ? path + "/" + e.name : e.name; %>
+          <% if (e.type === "tree") { %>
+            <a href="/<%= repo.owner_name %>/<%= repo.name %>/tree/<%= branch %>/<%= entryPath %>"><%= e.name %></a>
+          <% } else { %>
+            <a href="/<%= repo.owner_name %>/<%= repo.name %>/blob/<%= branch %>/<%= entryPath %>"><%= e.name %></a>
+          <% } %>
+        </td>
+        <td class="muted size"><%= e.type === "blob" ? e.size + " B" : "" %></td>
+      </tr>
+    <% }) %>
+    <% if (entries.length === 0) { %>
+      <tr><td colspan="3" class="muted">Empty directory.</td></tr>
+    <% } %>
+  </table>
+<% } %>
+
+<%- include("partials/foot") %>

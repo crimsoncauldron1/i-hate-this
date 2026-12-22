@@ -1,0 +1,15 @@
+<% title = filepath %>
+<%- include("partials/head") %>
+
+<h1>
+  <a href="/<%= repo.owner_name %>/<%= repo.name %>"><%= repo.name %></a> / <%= filepath %>
+</h1>
+<p class="muted"><%= size %> bytes · branch <%= branch %></p>
+
+<% if (isBinary) { %>
+  <p class="muted">Binary file not shown.</p>
+<% } else { %>
+  <pre class="code file-blob"><code><%= content %></code></pre>
+<% } %>
+
+<%- include("partials/foot") %>

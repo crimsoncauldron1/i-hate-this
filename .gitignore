@@ -1,0 +1,6 @@
+node_modules/
+data/gitforge.db
+data/gitforge.db-*
+data/session-secret
+data/repos/*
+!data/repos/.gitkeep

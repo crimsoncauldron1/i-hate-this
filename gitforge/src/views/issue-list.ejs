@@ -1,0 +1,22 @@
+<% title = "Issues · " + repo.name %>
+<%- include("partials/head") %>
+
+<h1><a href="/<%= repo.owner_name %>/<%= repo.name %>"><%= repo.name %></a> — issues</h1>
+
+<div class="repo-toolbar">
+  <a href="?state=open" class="<%= state === 'open' ? 'active' : '' %>">Open</a>
+  <a href="?state=closed" class="<%= state === 'closed' ? 'active' : '' %>">Closed</a>
+  <% if (user) { %><a href="/<%= repo.owner_name %>/<%= repo.name %>/issues/new">New issue</a><% } %>
+</div>
+
+<ul class="issue-list">
+  <% issues.forEach(i => { %>
+    <li>
+      <a href="/<%= repo.owner_name %>/<%= repo.name %>/issues/<%= i.number %>">#<%= i.number %> <%= i.title %></a>
+      <span class="muted">opened by <%= i.author_name %></span>
+    </li>
+  <% }) %>
+  <% if (issues.length === 0) { %><li class="muted">No <%= state %> issues.</li><% } %>
+</ul>
+
+<%- include("partials/foot") %>

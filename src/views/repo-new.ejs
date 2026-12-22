@@ -1,0 +1,20 @@
+<% title = "New repository" %>
+<%- include("partials/head") %>
+
+<h1>New repository</h1>
+<% if (error) { %><p class="error"><%= error %></p><% } %>
+<form method="post" action="/repos" class="form">
+  <label>Name
+    <input type="text" name="name" required pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]{0,99}" autofocus>
+  </label>
+  <label>Description
+    <input type="text" name="description" maxlength="500">
+  </label>
+  <label class="checkbox">
+    <input type="checkbox" name="is_private" value="1">
+    Private repository
+  </label>
+  <button type="submit">Create repository</button>
+</form>
+
+<%- include("partials/foot") %>

@@ -1,0 +1,16 @@
+<% title = "Commits · " + repo.name %>
+<%- include("partials/head") %>
+
+<h1><a href="/<%= repo.owner_name %>/<%= repo.name %>"><%= repo.name %></a> — commits on <%= branch %></h1>
+
+<ul class="commit-list">
+  <% log.forEach(c => { %>
+    <li>
+      <a href="/<%= repo.owner_name %>/<%= repo.name %>/commit/<%= c.hash %>"><%= c.subject %></a>
+      <span class="muted"><%= c.hash.slice(0, 8) %> — <%= c.author %>, <%= new Date(c.date).toLocaleString() %></span>
+    </li>
+  <% }) %>
+  <% if (log.length === 0) { %><li class="muted">No commits.</li><% } %>
+</ul>
+
+<%- include("partials/foot") %>

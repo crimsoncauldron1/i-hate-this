@@ -1,0 +1,35 @@
+# Fly.io deploy config.
+#
+# First-time setup (run once, from this directory):
+#   fly launch --no-deploy --copy-config --name <your-app-name>
+#   fly volumes create gitforge_data --region <your-region> --size 1
+#   fly deploy
+#
+# `fly launch` will ask to overwrite this file — decline, it already has
+# the volume mount and port wired up. Pick a region close to you; it must
+# match the volume's region exactly, or the mount will fail at boot.
+
+app = "gitforge"             # must be globally unique on Fly — change this
+primary_region = "iad"       # must match the region used in `fly volumes create`
+
+[build]
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3000"
+
+[[mounts]]
+  source = "gitforge_data"   # must match the volume name created above
+  destination = "/app/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = false   # keep the SQLite-backed app and its sessions warm
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512
